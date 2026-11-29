@@ -101,7 +101,14 @@ public class Griglia<T> {
      * griglia. Se la riga è fuori lancia IllegalArgumentException.
      */
     public List<T> riga(int riga) {
-        return null; // scrivete qui
+        List<T> row = new ArrayList<>();
+        if (isDentro(riga, 0) == false) {
+            throw new IllegalArgumentException("La riga cercata non esiste.");
+        } 
+        for (int i = 0; i < numeroColonne; i++) {
+            row.add(get(riga, i));
+        }
+        return row;
     }
 
     /**
@@ -109,7 +116,30 @@ public class Griglia<T> {
      * per riga. Se la colonna è fuori lancia IllegalArgumentException.
      */
     public List<T> colonna(int colonna) {
-        return null; // scrivete qui
+        List<T> col = new ArrayList<>();
+        if (isDentro(0, colonna) == false) {
+            throw new IllegalArgumentException("La colonna cercata non esiste.");
+        } 
+        for (int i = 0; i < numeroRighe; i++) {
+            col.add(get(i, colonna));
+        }
+        return col;
+    }
+
+    private List<T> diagonaleUno(int n) {
+        List<T> diag1 = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            diag1.add(get(i, i));
+        }
+        return diag1;
+    }
+
+    private List<T> diagonaleDue(int n) {
+        List<T> diag2 = new ArrayList<>();
+        for (int i = n-1; i >= 0; i--) {
+            diag2.add(get(n-i-1, i));
+        }
+        return diag2;
     }
 
     /**
@@ -118,7 +148,18 @@ public class Griglia<T> {
      * (righe - 1, colonne - 1) e quella da (0, colonne - 1) a (righe - 1, 0).
      */
     public List<List<T>> linee() {
-        return null; // scrivete qui
+        List<List<T>> lines = new ArrayList<>();
+        for (int i = 0; i < numeroRighe; i++) {
+            lines.add(riga(i));
+        }
+        for (int i = 0; i < numeroColonne; i++) {
+            lines.add(colonna(i));
+        }
+        if (numeroRighe == numeroColonne) {
+            lines.add(diagonaleUno(numeroRighe));
+            lines.add(diagonaleDue(numeroRighe));
+        }
+        return lines;
     }
 
     /**
