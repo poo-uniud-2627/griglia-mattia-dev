@@ -169,8 +169,43 @@ public class Griglia<T> {
      * Promette: non cambia la griglia.
      * Esempio: in una Griglia<Segno>, tris() è il segno che ha fatto tris, o null se nessuno l'ha fatto.
      */
+    // public T tris() {
+    //     for (int i = 0; i < linee().size(); i ++) {
+    //         T segno = linee().get(i).get(0);
+    //         for (T casella : linee().get(i)) {
+    //             if (casella == null || !casella.equals(segno)) {
+    //                 break;
+    //             }
+    //         }
+    //         return segno;
+    //     }
+    //     return null; 
+    // }
     public T tris() {
-        return null; // scrivete qui
+        List<List<T>> linee = linee();
+
+        for (List<T> linea : linee) {
+            T segno = linea.get(0);
+
+            if (segno == null) {
+                continue;
+            }
+
+            boolean tris = true;
+
+            for (T casella : linea) {
+                if (casella == null || !casella.equals(segno)) {
+                    tris = false;
+                    break;
+                }
+            }
+
+            if (tris) {
+                return segno;
+            }
+        }
+
+        return null;
     }
 
 
