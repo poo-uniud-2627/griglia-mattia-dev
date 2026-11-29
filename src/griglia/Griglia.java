@@ -14,32 +14,48 @@ import java.util.List;
  */
 public class Griglia<T> {
     // scrivete qui i campi che vi servono
-
+    private int numeroRighe;
+    private int numeroColonne;
+    private int numeroCaselle;
+    private List<T> caselle;
     /**
      * Una griglia con tutte le caselle vuote. Se righe < 1 o colonne < 1 lancia IllegalArgumentException.
      */
     public Griglia(int righe, int colonne) {
-        // scrivete qui
+        if (righe < 1 || colonne < 1) {
+            throw new IllegalArgumentException("Righe e colonne devono essere almeno una");
+        }
+        this.numeroRighe = righe;
+        this.numeroColonne = colonne;
+        this.numeroCaselle = righe * colonne;
+        this.caselle = new ArrayList<>();
+        for (int i = 0; i < this.numeroCaselle; i++) {
+            this.caselle.add(null);
+        }
     }
 
     /** Quante righe ha la griglia. */
     public int getRighe() {
-        return 0; // scrivete qui
+        return numeroRighe;
     }
 
     /** Quante colonne ha la griglia. */
     public int getColonne() {
-        return 0; // scrivete qui
+        return numeroColonne;
     }
 
     /** Vero se la casella (riga, colonna) è dentro la griglia. */
     public boolean isDentro(int riga, int colonna) {
-        return false; // scrivete qui
+        return riga >= 0 && riga < numeroRighe
+            && colonna >= 0 && colonna < numeroColonne;
     }
 
     /** Il valore nella casella, null se è vuota. Se la casella è fuori lancia IllegalArgumentException. */
     public T get(int riga, int colonna) {
-        return null; // scrivete qui
+        if (isDentro(riga, colonna) == false) {
+            throw new IllegalArgumentException("La casella cercata non esiste.");
+        } 
+        return caselle.get(getIndex(riga, colonna));
     }
 
     /**
@@ -47,22 +63,36 @@ public class Griglia<T> {
      * lancia IllegalArgumentException e non cambia niente.
      */
     public void metti(int riga, int colonna, T valore) {
-        // scrivete qui
+        if (isDentro(riga, colonna) == false || valore == null) {
+            throw new IllegalArgumentException("casella o valore non validi.");
+        }
+        caselle.set(getIndex(riga, colonna), valore);
     }
 
     /** Svuota la casella (se era già vuota non cambia niente). Se è fuori lancia IllegalArgumentException. */
     public void svuota(int riga, int colonna) {
-        // scrivete qui
+        if (isDentro(riga, colonna) == false) {
+            throw new IllegalArgumentException("casella non valida");
+        }
+        caselle.set(getIndex(riga, colonna), null);
     }
 
     /** Vero se la casella è vuota. Se è fuori lancia IllegalArgumentException. */
     public boolean isVuota(int riga, int colonna) {
-        return true; // scrivete qui
+        if (isDentro(riga, colonna) == false) {
+            throw new IllegalArgumentException("casella non valida");
+        }
+        return caselle.get(getIndex(riga, colonna)) == null;
     }
 
     /** Vero se nessuna casella è vuota. */
     public boolean isPiena() {
-        return false; // scrivete qui
+        for (int i = 0; i < numeroCaselle; i++) {
+            if (caselle.get(i) == null) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -115,5 +145,9 @@ public class Griglia<T> {
             s.append("\n");
         }
         return s.toString();
+    }
+
+    private int getIndex(int riga, int colonna) {
+        return riga * numeroColonne + colonna;
     }
 }
